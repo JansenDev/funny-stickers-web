@@ -1,0 +1,80 @@
+@font-face{font-family:"Sour Gummy";src:url(sourgummy.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(albert.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--sol:#ffd21f;--tinta:#26123f;--uva:#6a2be0;--mar:#2bb3c9;--papel:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sol);color:var(--tinta);font:18px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+.ancho{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Sour Gummy","Albert Sans",sans-serif;font-weight:900;line-height:1;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,84px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.2vw,54px)}
+h3{font-size:25px;font-weight:800}
+p{margin:0;max-width:56ch}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:3px}
+nav{display:flex;align-items:center;gap:4px 26px;padding-top:18px}
+nav a{padding-block:10px;text-decoration:none;font-weight:600}
+nav a:hover,footer a:hover{text-decoration:underline}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 23px "Sour Gummy",sans-serif}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px);padding-block:clamp(26px,4vw,52px) clamp(56px,7vw,96px)}
+.entrada{margin-top:20px;font-size:21px;line-height:1.45}
+.descarga{display:inline-block;margin-top:28px;padding:16px 28px;border-radius:18px;background:var(--uva);color:#fff;font-size:20px;font-weight:700;text-decoration:none}
+.descarga:hover{background:var(--tinta)}
+.version{margin-top:12px;font-size:16px}
+
+/* El chat: se toca un sticker de la bandeja y llega con su sonido. */
+.chat{overflow:hidden;border-radius:34px;background:var(--mar);box-shadow:14px 16px 0 #e3ac00}
+.mensajes{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:clamp(290px,33vw,390px);overflow:hidden;padding:16px 20px}
+.mensajes svg{flex:none;width:min(190px,46%);aspect-ratio:1}
+.mio{align-self:flex-end;animation:llega .45s cubic-bezier(.2,1.6,.4,1)}
+.suyo{align-self:flex-start;animation:llega .45s cubic-bezier(.2,1.6,.4,1)}
+.dicho{align-self:flex-start;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#fff;font-weight:500}
+@keyframes llega{from{transform:scale(.3) rotate(-14deg)}}
+.bandeja{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px;background:#fff}
+.bandeja p{grid-column:1/-1;padding:0 6px 4px;font-weight:600}
+.bandeja button{position:relative;padding:6px;border:0;border-radius:18px;background:#e4f5f8;cursor:pointer}
+.bandeja button:hover{background:var(--sol)}
+.bandeja button:active svg:first-child{transform:scale(.9)}
+.bandeja svg{display:block;width:100%;aspect-ratio:1;max-height:104px}
+.bandeja .son{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:4px;border-radius:50%;background:var(--uva);fill:#fff}
+text{font:900 44px "Sour Gummy",sans-serif;text-anchor:middle;fill:var(--tinta)}
+.corte{stroke:#fff;stroke-width:15;stroke-linejoin:round}
+
+section{padding-block:clamp(56px,7vw,100px)}
+.fuentes{background:var(--uva);color:#fff}
+.fuentes h2{max-width:16ch}
+.casos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px clamp(20px,3vw,40px);margin:36px 0 0;padding:0;list-style:none}
+.casos svg{display:block;width:128px;aspect-ratio:1;margin:0 0 12px -6px}
+.casos p{margin-top:6px}
+.blanco{background:var(--papel)}
+.dos{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px clamp(36px,7vw,96px)}
+.dos+.dos{margin-top:clamp(56px,7vw,100px)}
+.captura{display:block;width:min(320px,100%);height:auto;margin-inline:auto;border:9px solid var(--tinta);border-radius:42px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.par .captura{border-width:7px;border-radius:32px}
+.par .captura+.captura{margin-top:44px}
+.puntos{display:grid;gap:18px;margin:26px 0 0;padding:0;list-style:none}
+.puntos b{display:block;font-size:20px}
+.limites{background:var(--mar)}
+.arriba{align-items:start}
+.arriba .puntos{margin-top:0}
+.pasos{display:grid;gap:18px;margin:0;padding:0;list-style:none;counter-reset:n}
+.pasos li{position:relative;padding-left:60px;counter-increment:n}
+.pasos li::before{content:counter(n);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--tinta);color:var(--sol);font:900 24px/42px "Sour Gummy",sans-serif;text-align:center}
+.pasos b{display:block;font-size:20px}
+.guia{margin-top:18px}
+footer{padding-block:26px;background:var(--tinta);color:#fff;font-size:16px}
+footer .ancho{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer span{margin-right:auto}
+footer p{flex-basis:100%;max-width:none;color:#d5c8e8}
+@media(max-width:860px){
+  .portada,.dos{grid-template-columns:minmax(0,1fr)}
+  .casos{grid-template-columns:1fr 1fr}
+  .texto2{order:-1}
+}
+@media(max-width:560px){
+  nav a:not(.marca):not(:last-child){display:none}
+  .casos svg{width:104px}
+  .chat{border-radius:26px;box-shadow:8px 10px 0 #e3ac00}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
